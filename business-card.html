@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>朱子健 · 电子名片</title>
+  <style>
+    :root {
+      --paper: #f5f1e8;
+      --paper-deep: #ebe4d6;
+      --ink: #171615;
+      --muted: #6c655e;
+      --line: rgba(23, 22, 21, 0.14);
+      --accent: #ff1a0a;
+      --accent-rgb: 255, 26, 10;
+      --card-shadow: 0 24px 64px rgba(39, 31, 23, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0)),
+        linear-gradient(135deg, var(--paper), var(--paper-deep));
+      font-family: "Avenir Next", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    .card {
+      position: relative;
+      width: min(430px, 100%);
+      min-height: 680px;
+      display: grid;
+      grid-template-columns: 1fr;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.22)),
+        var(--paper);
+      border: 1px solid rgba(23, 22, 21, 0.08);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      left: 26px;
+      top: 26px;
+      width: 72px;
+      height: 72px;
+      border: 1px solid rgba(var(--accent-rgb), 0.24);
+      pointer-events: none;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 12px;
+      background:
+        linear-gradient(90deg, rgba(var(--accent-rgb), 0.82), rgba(var(--accent-rgb), 0.14));
+    }
+
+    .left,
+    .right {
+      position: relative;
+      z-index: 1;
+      padding: 28px 24px;
+    }
+
+    .left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .meta::before {
+      content: "";
+      width: 44px;
+      height: 1px;
+      background: rgba(23, 22, 21, 0.24);
+    }
+
+    .name {
+      font-size: clamp(48px, 14vw, 74px);
+      line-height: 0.96;
+      letter-spacing: 0.04em;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .focus {
+      color: var(--muted);
+      font-size: clamp(17px, 4.6vw, 22px);
+      line-height: 1.7;
+      letter-spacing: 0.01em;
+    }
+
+    .right {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 0;
+    }
+
+    .info-item {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding-top: 0;
+    }
+
+    .value {
+      display: inline-block;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: clamp(28px, 7vw, 40px);
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      word-break: break-word;
+    }
+
+    .subvalue {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: none;
+    }
+
+    .site {
+      position: relative;
+      padding-left: 22px;
+    }
+
+    .site::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 12px;
+      }
+
+      .left,
+      .right {
+        padding: 24px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <section class="left">
+      <div>
+        <div class="meta">Electronic Card</div>
+        <h1 class="name">朱子健</h1>
+        <p class="focus">交互设计 · 智能体验</p>
+      </div>
+    </section>
+
+    <section class="right">
+      <div class="info-list">
+        <div class="info-item">
+          <div class="label">Phone</div>
+          <div>
+            <a class="value" href="tel:18257199757">18257199757</a>
+            <div class="subvalue">欢迎联系我，手机端打开可直接拨号。</div>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="label">Website</div>
+          <div class="site">
+            <a class="value" href="https://bananabox.plus" target="_blank" rel="noreferrer">bananabox.plus</a>
+            <div class="subvalue">个人主页入口，欢迎访问我的作品与内容。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
